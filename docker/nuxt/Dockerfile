@@ -1,4 +1,4 @@
-FROM alpine:3.20.3
+FROM alpine:3.21
 LABEL ch.taywa.ch.image.authors="ys@taywa.ch"
 
 ENV LANG=C.UTF-8
