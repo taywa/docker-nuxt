@@ -1,4 +1,4 @@
-FROM alpine:3.21
+FROM alpine:3.24
 LABEL ch.taywa.ch.image.authors="ys@taywa.ch"
 
 ENV LANG=C.UTF-8
@@ -21,7 +21,11 @@ RUN apk add --no-cache \
     icu \
     icu-data-full \
     musl-locales \
-    musl-locales-lang
+    musl-locales-lang \
+    tzdata \
+    yq \
+    redis
+RUN ln -s /usr/share/zoneinfo/Europe/Zurich /etc/localtime
 ARG S6_OVERLAY_VERSION=v3.2.0.2
 ENV S6_STAGE2_HOOK=/etc/s6-overlay/setup-user-services.sh
 ENV PATH="${PATH}:/command"
@@ -34,15 +38,15 @@ WORKDIR /opt/nuxt3/
 RUN mkdir -p /opt/nuxt3 /opt/node_modules && ln -s /opt/node_modules /opt/nuxt3/node_modules \
     && cd /opt/nuxt3 \
     && echo "prefix = /opt/node_modules" > /root/.npmrc \
-    && npm install -g pnpm@9.12.2 \
+    && npm install -g pnpm@12.26.0 \
     && pnpm config set store-dir /opt/.pnpm-store
 
-COPY ./package/09/package.json ./package/09/pnpm-lock.yaml /opt/nuxt3/
-RUN pnpm install
 
-RUN apk add --no-cache tzdata yq redis && ln -s /usr/share/zoneinfo/Europe/Zurich /etc/localtime
 # empty cron file for root
 RUN truncate -s 0 /etc/crontabs/root
+
+COPY ./package/10/package.json ./package/10/pnpm-lock.yaml ./package/10/pnpm-workspace.yaml /opt/nuxt3/
+RUN pnpm install
 
 COPY s6/etc/s6-overlay /etc/s6-overlay
 ENTRYPOINT ["/init"]
