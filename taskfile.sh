@@ -2,7 +2,7 @@
 # Enable shell strict mode
 set -euo pipefail
 
-NUXT_VERSION="3.21.11a"
+NUXT_VERSION="4.7.1a"
 
 build() {
 	cd docker
