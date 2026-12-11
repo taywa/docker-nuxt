@@ -48,6 +48,9 @@ RUN truncate -s 0 /etc/crontabs/root
 COPY ./package/10/package.json ./package/10/pnpm-lock.yaml ./package/10/pnpm-workspace.yaml /opt/nuxt3/
 RUN pnpm install
 
+COPY ./package/11/package.json ./package/10/pnpm-lock.yaml ./package/11/pnpm-workspace.yaml /opt/nuxt3/
+RUN pnpm install
+
 COPY s6/etc/s6-overlay /etc/s6-overlay
 ENTRYPOINT ["/init"]
 EXPOSE 3000
